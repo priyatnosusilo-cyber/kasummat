@@ -1,0 +1,597 @@
+{
+  "beranda-pusat": {
+    "path": "/",
+    "masuk": false,
+    "urutan": 1,
+    "pc": {
+      "file": "01-beranda-pusat.png",
+      "status": 200,
+      "akhir_url": "/",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "01-beranda-pusat.png",
+      "status": 200,
+      "akhir_url": "/",
+      "galat_konsol": []
+    }
+  },
+  "daftar-lembaga": {
+    "path": "/daftar",
+    "masuk": false,
+    "urutan": 2,
+    "pc": {
+      "file": "02-daftar-lembaga.png",
+      "status": 200,
+      "akhir_url": "/daftar/akun",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "02-daftar-lembaga.png",
+      "status": 200,
+      "akhir_url": "/daftar/akun",
+      "galat_konsol": []
+    }
+  },
+  "daftar-akun": {
+    "path": "/daftar/akun",
+    "masuk": false,
+    "urutan": 3,
+    "pc": {
+      "file": "03-daftar-akun.png",
+      "status": 200,
+      "akhir_url": "/daftar/akun",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "03-daftar-akun.png",
+      "status": 200,
+      "akhir_url": "/daftar/akun",
+      "galat_konsol": []
+    }
+  },
+  "daftar-lembaga-form": {
+    "path": "/daftar/lembaga",
+    "masuk": false,
+    "urutan": 4,
+    "pc": {
+      "file": "04-daftar-lembaga-form.png",
+      "status": 200,
+      "akhir_url": "/daftar/akun",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "04-daftar-lembaga-form.png",
+      "status": 200,
+      "akhir_url": "/daftar/akun",
+      "galat_konsol": []
+    }
+  },
+  "daftar-modul": {
+    "path": "/daftar/modul",
+    "masuk": false,
+    "urutan": 5,
+    "pc": {
+      "file": "05-daftar-modul.png",
+      "status": 200,
+      "akhir_url": "/daftar/akun",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "05-daftar-modul.png",
+      "status": 200,
+      "akhir_url": "/daftar/akun",
+      "galat_konsol": []
+    }
+  },
+  "kebijakan-privasi": {
+    "path": "/kebijakan-privasi",
+    "masuk": false,
+    "urutan": 6,
+    "pc": {
+      "file": "06-kebijakan-privasi.png",
+      "status": 200,
+      "akhir_url": "/kebijakan-privasi",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "06-kebijakan-privasi.png",
+      "status": 200,
+      "akhir_url": "/kebijakan-privasi",
+      "galat_konsol": []
+    }
+  },
+  "masuk": {
+    "path": "/l/alhuda/masuk",
+    "masuk": false,
+    "urutan": 7,
+    "pc": {
+      "file": "07-masuk.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/masuk",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "07-masuk.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/masuk",
+      "galat_konsol": []
+    }
+  },
+  "halaman-jamaah": {
+    "path": "/l/alhuda/jamaah",
+    "masuk": false,
+    "urutan": 8,
+    "pc": {
+      "file": "08-halaman-jamaah.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/jamaah",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "08-halaman-jamaah.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/jamaah",
+      "galat_konsol": []
+    }
+  },
+  "laporan-jamaah-2026-10": {
+    "path": "/l/alhuda/jamaah/laporan/2026-10",
+    "masuk": false,
+    "urutan": 9,
+    "pc": {
+      "file": "09-laporan-jamaah-2026-10.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/jamaah/laporan/2026-10",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "09-laporan-jamaah-2026-10.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/jamaah/laporan/2026-10",
+      "galat_konsol": []
+    }
+  },
+  "kalender": {
+    "path": "/l/alhuda/kalender",
+    "masuk": false,
+    "urutan": 10,
+    "pc": {
+      "file": "10-kalender.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/kalender",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "10-kalender.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/kalender",
+      "galat_konsol": []
+    }
+  },
+  "kalender-tentang-khgt": {
+    "path": "/l/alhuda/kalender/tentang-khgt",
+    "masuk": false,
+    "urutan": 11,
+    "pc": {
+      "file": "11-kalender-tentang-khgt.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/kalender/tentang-khgt",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "11-kalender-tentang-khgt.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/kalender/tentang-khgt",
+      "galat_konsol": []
+    }
+  },
+  "beranda": {
+    "path": "/l/alhuda/beranda",
+    "masuk": true,
+    "urutan": 12,
+    "pc": {
+      "file": "12-beranda.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/beranda",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "12-beranda.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/beranda",
+      "galat_konsol": []
+    }
+  },
+  "agenda": {
+    "path": "/l/alhuda/agenda",
+    "masuk": true,
+    "urutan": 13,
+    "pc": {
+      "file": "13-agenda.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/agenda",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "13-agenda.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/agenda",
+      "galat_konsol": []
+    }
+  },
+  "data-jamaah": {
+    "path": "/l/alhuda/data-jamaah",
+    "masuk": true,
+    "urutan": 14,
+    "pc": {
+      "file": "14-data-jamaah.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/data-jamaah",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "14-data-jamaah.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/data-jamaah",
+      "galat_konsol": []
+    }
+  },
+  "jadwal-ibadah": {
+    "path": "/l/alhuda/jadwal-ibadah",
+    "masuk": true,
+    "urutan": 15,
+    "pc": {
+      "file": "15-jadwal-ibadah.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/jadwal-ibadah",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "15-jadwal-ibadah.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/jadwal-ibadah",
+      "galat_konsol": []
+    }
+  },
+  "buku-kas": {
+    "path": "/l/alhuda/kas",
+    "masuk": true,
+    "urutan": 16,
+    "pc": {
+      "file": "16-buku-kas.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/kas",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "16-buku-kas.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/kas",
+      "galat_konsol": []
+    }
+  },
+  "buku-kas-pengaturan": {
+    "path": "/l/alhuda/kas/pengaturan",
+    "masuk": true,
+    "urutan": 17,
+    "pc": {
+      "file": "17-buku-kas-pengaturan.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/kas/pengaturan",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "17-buku-kas-pengaturan.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/kas/pengaturan",
+      "galat_konsol": []
+    }
+  },
+  "buku-kas-transaksi-baru": {
+    "path": "/l/alhuda/kas/transaksi/baru",
+    "masuk": true,
+    "urutan": 18,
+    "pc": {
+      "file": "18-buku-kas-transaksi-baru.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/kas/transaksi/baru",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "18-buku-kas-transaksi-baru.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/kas/transaksi/baru",
+      "galat_konsol": []
+    }
+  },
+  "ringkasan-dana": {
+    "path": "/l/alhuda/keuangan",
+    "masuk": true,
+    "urutan": 19,
+    "pc": {
+      "file": "19-ringkasan-dana.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/keuangan",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "19-ringkasan-dana.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/keuangan",
+      "galat_konsol": []
+    }
+  },
+  "kuitansi": {
+    "path": "/l/alhuda/kuitansi",
+    "masuk": true,
+    "urutan": 20,
+    "pc": {
+      "file": "20-kuitansi.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/kuitansi",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "20-kuitansi.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/kuitansi",
+      "galat_konsol": []
+    }
+  },
+  "kuitansi-baru": {
+    "path": "/l/alhuda/kuitansi/baru",
+    "masuk": true,
+    "urutan": 21,
+    "pc": {
+      "file": "21-kuitansi-baru.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/kuitansi/baru",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "21-kuitansi-baru.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/kuitansi/baru",
+      "galat_konsol": []
+    }
+  },
+  "tabungan-qurban": {
+    "path": "/l/alhuda/qurban",
+    "masuk": true,
+    "urutan": 22,
+    "pc": {
+      "file": "22-tabungan-qurban.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/qurban",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "22-tabungan-qurban.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/qurban",
+      "galat_konsol": []
+    }
+  },
+  "proyek": {
+    "path": "/l/alhuda/proyek",
+    "masuk": true,
+    "urutan": 23,
+    "pc": {
+      "file": "23-proyek.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/proyek",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "23-proyek.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/proyek",
+      "galat_konsol": []
+    }
+  },
+  "proyek-detail": {
+    "path": "/l/alhuda/proyek/1",
+    "masuk": true,
+    "urutan": 24,
+    "pc": {
+      "file": "24-proyek-detail.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/proyek/1",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "24-proyek-detail.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/proyek/1",
+      "galat_konsol": []
+    }
+  },
+  "rapat": {
+    "path": "/l/alhuda/rapat",
+    "masuk": true,
+    "urutan": 25,
+    "pc": {
+      "file": "25-rapat.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/rapat",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "25-rapat.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/rapat",
+      "galat_konsol": []
+    }
+  },
+  "rapat-baru": {
+    "path": "/l/alhuda/rapat/baru/buat",
+    "masuk": true,
+    "urutan": 26,
+    "pc": {
+      "file": "26-rapat-baru.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/rapat/baru/buat",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "26-rapat-baru.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/rapat/baru/buat",
+      "galat_konsol": []
+    }
+  },
+  "pengumuman": {
+    "path": "/l/alhuda/pengumuman",
+    "masuk": true,
+    "urutan": 27,
+    "pc": {
+      "file": "27-pengumuman.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/pengumuman",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "27-pengumuman.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/pengumuman",
+      "galat_konsol": []
+    }
+  },
+  "takmir": {
+    "path": "/l/alhuda/takmir",
+    "masuk": true,
+    "urutan": 28,
+    "pc": {
+      "file": "28-takmir.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/takmir",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "28-takmir.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/takmir",
+      "galat_konsol": []
+    }
+  },
+  "zakat-fitrah": {
+    "path": "/l/alhuda/zakat",
+    "masuk": true,
+    "urutan": 29,
+    "pc": {
+      "file": "29-zakat-fitrah.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/zakat",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "29-zakat-fitrah.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/zakat",
+      "galat_konsol": []
+    }
+  },
+  "zakat-laporan": {
+    "path": "/l/alhuda/zakat/laporan",
+    "masuk": true,
+    "urutan": 30,
+    "pc": {
+      "file": "30-zakat-laporan.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/zakat/laporan",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "30-zakat-laporan.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/zakat/laporan",
+      "galat_konsol": []
+    }
+  },
+  "data-santri": {
+    "path": "/l/alhuda/santri",
+    "masuk": true,
+    "urutan": 31,
+    "pc": {
+      "file": "31-data-santri.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/santri",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "31-data-santri.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/santri",
+      "galat_konsol": []
+    }
+  },
+  "data-santri-ubah": {
+    "path": "/l/alhuda/santri/1/ubah",
+    "masuk": true,
+    "urutan": 32,
+    "pc": {
+      "file": "32-data-santri-ubah.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/santri/1/ubah",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "32-data-santri-ubah.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/santri/1/ubah",
+      "galat_konsol": []
+    }
+  },
+  "modul": {
+    "path": "/l/alhuda/modul",
+    "masuk": true,
+    "urutan": 33,
+    "pc": {
+      "file": "33-modul.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/modul",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "33-modul.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/modul",
+      "galat_konsol": []
+    }
+  },
+  "pengguna": {
+    "path": "/l/alhuda/pengguna",
+    "masuk": true,
+    "urutan": 34,
+    "pc": {
+      "file": "34-pengguna.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/pengguna",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "34-pengguna.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/pengguna",
+      "galat_konsol": []
+    }
+  },
+  "profil-lembaga": {
+    "path": "/l/alhuda/lembaga/pengaturan",
+    "masuk": true,
+    "urutan": 35,
+    "pc": {
+      "file": "35-profil-lembaga.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/lembaga/pengaturan",
+      "galat_konsol": []
+    },
+    "hp": {
+      "file": "35-profil-lembaga.png",
+      "status": 200,
+      "akhir_url": "/l/alhuda/lembaga/pengaturan",
+      "galat_konsol": []
+    }
+  }
+}

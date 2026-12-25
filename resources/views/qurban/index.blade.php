@@ -38,6 +38,7 @@
 @endsection
 
 @section('isi')
+@include('qurban._tab', ['tab' => 'penabung'])
 <div style="padding:0 var(--pad)">
     @if ($errors->any())<p class="ff-galat" role="alert">{{ $errors->first() }}</p>@endif
     <p class="kal-catatan" style="margin:14px 0 0">Setoran penabung adalah titipan, bukan pendapatan. Saat hewan dibeli, dana titipan dipindah ke proyek kurban.</p>
@@ -101,24 +102,6 @@
                         </details>
                     </td>
                 @endif
-            </tr>
-        @endforeach
-        </tbody>
-    </table>
-@endif
-
-@if ($setoran->isNotEmpty())
-    <div class="ff-seksi" style="margin-top:24px"><h2>Riwayat setoran</h2><span class="meta">{{ $setoran->count() }} setoran</span></div>
-    <table class="tabel">
-        <thead><tr><th>Tanggal</th><th>Penabung</th><th class="c-hidden">Nomor</th><th class="num">Nilai</th><th>Tanda terima</th></tr></thead>
-        <tbody>
-        @foreach ($setoran as $s)
-            <tr>
-                <td class="c-sub" data-label="Tanggal">{{ $s->tanggal->format('d/m/Y') }}</td>
-                <td class="c-utama">{{ $s->penabung?->nama }}</td>
-                <td class="c-hidden">{{ $nomorTandaTerima[$s->id] }}</td>
-                <td class="num c-kanan">{{ \App\Support\Rupiah::format($s->nilai) }}</td>
-                <td class="c-aksi"><a href="{{ route('qurban.tanda-terima', $s) }}" style="color:var(--primary);text-decoration:underline;font-size:12.5px">Unduh PDF</a></td>
             </tr>
         @endforeach
         </tbody>

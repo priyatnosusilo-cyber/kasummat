@@ -16,6 +16,7 @@ use App\Http\Controllers\KasController;
 use App\Http\Controllers\PinjamanController;
 use App\Http\Controllers\KeuanganController;
 use App\Http\Controllers\QurbanController;
+use App\Http\Controllers\TandaTerimaQurbanController;
 use App\Http\Controllers\SantriController;
 use App\Http\Controllers\ProyekController;
 use App\Http\Controllers\ZakatController;
@@ -173,6 +174,12 @@ Route::prefix('l/{tenant}')
                 Route::post('kas/akun', [KasController::class, 'simpanAkun'])->name('kas.akun.simpan');
                 Route::post('kas/kategori', [KasController::class, 'simpanKategori'])->name('kas.kategori.simpan');
             });
+        });
+
+        // B3: tanda terima setoran qurban untuk penabung, dibuka dari QR atau tautan WhatsApp tanpa login.
+        Route::middleware(['modul:B3', 'throttle:60,1'])->group(function () {
+            Route::get('qurban/cek/{token}', [TandaTerimaQurbanController::class, 'verifikasi'])->name('qurban.tanda-terima.verifikasi');
+            Route::get('qurban/cek/{token}/tanda-terima.pdf', [TandaTerimaQurbanController::class, 'unduh'])->name('qurban.tanda-terima.unduh');
         });
 
         // B2: kuitansi infaq dan sedekah. Pemeriksaan keaslian lewat QR bersifat publik.
@@ -340,7 +347,9 @@ Route::prefix('l/{tenant}')
         Route::middleware(['auth', 'modul:B3', 'tab:qurban'])->group(function () {
             Route::get('qurban', [QurbanController::class, 'index'])->name('qurban.daftar');
             Route::get('qurban/laporan.pdf', [QurbanController::class, 'laporanPdf'])->name('qurban.laporan.pdf');
-            Route::get('qurban/titipan/{titipan}/tanda-terima.pdf', [QurbanController::class, 'tandaTerima'])->whereNumber('titipan')->name('qurban.tanda-terima');
+            Route::get('qurban/tanda-terima', [TandaTerimaQurbanController::class, 'daftar'])->name('qurban.tanda-terima.daftar');
+            Route::get('qurban/tanda-terima/cetak.pdf', [TandaTerimaQurbanController::class, 'cetak'])->name('qurban.tanda-terima.cetak');
+            Route::get('qurban/titipan/{titipan}/tanda-terima.pdf', [TandaTerimaQurbanController::class, 'pdf'])->whereNumber('titipan')->name('qurban.tanda-terima');
 
             Route::middleware('role:ketua|bendahara')->group(function () {
                 Route::post('qurban/penabung', [QurbanController::class, 'simpanPenabung'])->name('qurban.penabung.simpan');

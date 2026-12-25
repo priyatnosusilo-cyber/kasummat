@@ -37,34 +37,6 @@ class QurbanService
             - (int) TitipanQurban::query()->where('jenis', 'pakai')->sum('nilai');
     }
 
-    /**
-     * Nomor tanda terima tiap setoran: QRB/KODE/tahun/urut. Urut dihitung dari urutan pencatatan (id),
-     * sehingga setoran baru atau bertanggal mundur tidak menggeser nomor yang sudah terbit.
-     *
-     * @return array<int, string> id titipan => nomor
-     */
-    public function nomorTandaTerima(string $kodeLembaga): array
-    {
-        $urut = [];
-        $nomor = [];
-
-        foreach (TitipanQurban::query()->where('jenis', 'setor')->orderBy('id')->get(['id', 'tanggal']) as $t) {
-            $tahun = $t->tanggal->year;
-            $urut[$tahun] = ($urut[$tahun] ?? 0) + 1;
-            $nomor[$t->id] = sprintf('QRB/%s/%d/%06d', $kodeLembaga, $tahun, $urut[$tahun]);
-        }
-
-        return $nomor;
-    }
-
-    /** Saldo titipan penabung tepat setelah satu catatan titipan dibuat. */
-    public function saldoSampai(TitipanQurban $sampai): int
-    {
-        return (int) TitipanQurban::query()->where('penabung_id', $sampai->penabung_id)->where('id', '<=', $sampai->id)
-            ->get(['jenis', 'nilai'])
-            ->sum(fn (TitipanQurban $t) => $t->jenis === 'setor' ? $t->nilai : -$t->nilai);
-    }
-
     /** @param  array{tanggal: string, akun_id: int, nilai: int, bukti_path: ?string, catatan: ?string}  $data */
     public function setor(PenabungQurban $penabung, array $data, ?int $oleh): TitipanQurban
     {

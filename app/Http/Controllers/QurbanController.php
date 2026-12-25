@@ -4,12 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Services\KuitansiService;
-use App\Support\PengaturanLembaga;
 use App\Support\SimpanBerkas;
-use App\Support\SubLembaga;
-use App\Support\Terbilang;
-use Dompdf\Dompdf;
 use App\Models\AkunKas;
 use App\Models\Jamaah;
 use App\Models\PenabungQurban;
@@ -60,40 +55,6 @@ class QurbanController extends Controller
         ]);
     }
 
-    /** Tanda terima satu setoran. Bukan kuitansi infaq: uangnya titipan penabung, dan tidak membuat transaksi kas baru. */
-    public function tandaTerima(TitipanQurban $titipan, QurbanService $qurban): Response
-    {
-        abort_unless($titipan->jenis === 'setor', 404);
-
-        $nomor = $qurban->nomorTandaTerima(KuitansiService::kodeLembaga())[$titipan->id];
-        $penabung = $titipan->penabung;
-        $saldo = $qurban->saldoSampai($titipan);
-
-        $html = view('qurban.tanda-terima', [
-            'nomor' => $nomor,
-            't' => $titipan,
-            'penabung' => $penabung,
-            'saldo' => $saldo,
-            'sisa' => $penabung->target > 0 ? max(0, $penabung->target - $saldo) : null,
-            'terbilang' => Terbilang::rupiah($titipan->nilai),
-            'namaLembaga' => (string) tenant()?->nama,
-            'alamatLembaga' => tenant()?->alamat,
-            'namaUnit' => SubLembaga::nama('qurban'),
-            'bendahara' => PengaturanLembaga::get('bendahara_nama'),
-            'rupiah' => fn (int $n) => Rupiah::format($n),
-        ])->render();
-
-        $dompdf = new Dompdf(['defaultFont' => 'DejaVu Sans', 'isRemoteEnabled' => false]);
-        $dompdf->loadHtml($html);
-        $dompdf->setPaper('A5', 'landscape');
-        $dompdf->render();
-
-        return response($dompdf->output(), 200, [
-            'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="tanda-terima-'.str_replace('/', '-', $nomor).'.pdf"',
-        ]);
-    }
-
     public function index(Request $request, KasService $kas, QurbanService $qurban): View
     {
         $cari = trim((string) $request->query('cari', ''));
@@ -116,13 +77,10 @@ class QurbanController extends Controller
 
         return view('qurban.index', [
             'daftar' => $penabung,
-            'setoran' => TitipanQurban::query()->with('penabung')->where('jenis', 'setor')->orderByDesc('tanggal')->orderByDesc('id')->get()
-                ->filter(fn (TitipanQurban $t) => $cocok((string) $t->penabung?->nama))->values(),
             'cari' => $cari,
             'urut' => $urut,
             'saring' => $saring,
             'jumlahSemua' => $semua->count(),
-            'nomorTandaTerima' => $qurban->nomorTandaTerima(KuitansiService::kodeLembaga()),
             'totalTitipan' => $qurban->totalTitipan(),
             'akun' => AkunKas::query()->where('aktif', true)->orderBy('nama')->get(),
             'proyekKurban' => Proyek::query()->where('tipe', 'kurban')->where('status', '!=', 'ditutup')->orderBy('nama')->get(),
@@ -192,7 +150,7 @@ class QurbanController extends Controller
 
         $qurban->setor($penabung, $data, $request->user()?->id);
 
-        return back()->with('ok', 'Setoran qurban '.$penabung->nama.' dicatat sebagai titipan. Tanda terimanya ada di Riwayat setoran.');
+        return back()->with('ok', 'Setoran qurban '.$penabung->nama.' dicatat sebagai titipan. Tanda terimanya ada di tab Tanda terima.');
     }
 
     public function kembalikan(Request $request, PenabungQurban $penabung, QurbanService $qurban): RedirectResponse

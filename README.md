@@ -58,6 +58,16 @@ php artisan test
 
 Tes membuat dan menghapus database lembaga di MySQL dengan awalan `kasummat_test_t_`, jadi pengguna database perlu hak `CREATE` dan `DROP` untuk awalan itu.
 
+## Memperbarui server
+
+Server menarik kode dari repo ini. Urutannya:
+
+1. Di laptop: `php artisan test` sampai lulus semua. Bila CSS/JS berubah, `npm run build` dulu, karena `public/build` ikut repo (server tidak punya Node).
+2. `git commit` lalu `git push`.
+3. Di server: `sudo kasummat-perbarui`. Perintah ini mengambil cadangan basis data, menarik kode, menjalankan `composer install` bila pustaka berubah, migrasi pusat dan lembaga, membangun ulang cache, memuat ulang PHP-FPM, lalu mengecek situs. `sudo kasummat-perbarui --cek` hanya menampilkan commit yang belum terpasang.
+
+Skripnya ada di `deploy/kasummat-perbarui.sh`. Bila skrip itu berubah, pasang ulang dengan `sudo install -m 755 /var/www/kasummat/deploy/kasummat-perbarui.sh /usr/local/bin/kasummat-perbarui`.
+
 ## Data lembaga
 
 Repo ini hanya berisi kode. Berkas dan database milik lembaga (`storage/tenant*`, cadangan, dan hasil ekspor) tidak ikut dipublikasikan.

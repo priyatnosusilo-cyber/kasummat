@@ -62,8 +62,8 @@ else
 fi
 
 echo "4/5 Migrasi dan cache"
-artisan migrate --force --no-interaction | tail -1
-artisan tenants:migrate --force | tail -1
+artisan migrate --force --no-interaction | sed '/^[[:space:]]*$/d' | tail -1
+artisan tenants:migrate --force | sed '/^[[:space:]]*$/d' | tail -1
 for c in config:clear route:cache view:clear view:cache config:cache; do artisan "$c" >/dev/null; done
 systemctl reload php8.3-fpm
 

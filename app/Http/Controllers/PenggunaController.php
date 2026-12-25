@@ -22,8 +22,22 @@ class PenggunaController extends Controller
         $daftar = User::query()->with('roles')->orderBy('name')->get();
         $jumlahKetua = $daftar->filter(fn (User $u) => $u->hasRole('ketua'))->count();
 
+        $kunciBaru = $request->session()->get('kunci_baru');
+        if (is_array($kunciBaru)) {
+            $kunciBaru['qr'] = 'data:image/svg+xml;base64,'.base64_encode(
+                (string) app(\SimpleSoftwareIO\QrCode\Generator::class)->format('svg')->size(200)->margin(1)->generate($kunciBaru['url'])
+            );
+            $kunciBaru['wa'] = 'https://wa.me/?text='.rawurlencode(
+                'Assalamu\'alaikum, '.$kunciBaru['nama'].".\n\nIni tautan masuk Kas-UMMAT ".tenant()?->nama.' untuk HP Anda. Buka, lalu tekan "Masuk dan ingat HP ini". Setelah itu tidak perlu sandi lagi.'
+                ."\n\n".$kunciBaru['url']."\n\nTautan berlaku ".\App\Services\KunciHpService::JAM_TAUTAN.' jam dan hanya sekali pakai. Mohon jangan diteruskan ke orang lain.'
+            );
+        }
+
         return view('pengguna.index', [
             'daftar' => $daftar,
+            'kunciHp' => \App\Models\KunciHp::query()->whereNull('dicabut_at')->orderByDesc('id')->get()
+                ->filter(fn (\App\Models\KunciHp $k) => $k->aktif() || $k->menunggu())->groupBy('user_id'),
+            'kunciBaru' => $kunciBaru,
             'peran' => Peran::DAFTAR,
             'tab' => TabAkses::DAFTAR,
             // Hanya akun yang belum pernah mencatat apa pun yang boleh dihapus; sisanya cukup dinonaktifkan.
@@ -112,6 +126,7 @@ class PenggunaController extends Controller
             $pengguna->forceFill(['nonaktif_pada' => now()])->save();
             $pengguna->setRememberToken(Str::random(60));
             $pengguna->save();
+            app(\App\Services\KunciHpService::class)->cabutSemua($pengguna, 'nonaktif', $request->user()?->id);
 
             return back()->with('ok', $pengguna->name.' dinonaktifkan dan tidak bisa masuk lagi.');
         }

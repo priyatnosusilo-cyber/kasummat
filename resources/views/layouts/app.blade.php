@@ -98,7 +98,7 @@
             <div class="ff-rail-bawah">
                 <div class="info mb-1 text-white"><b>{{ $pengguna->name }}</b><br><span class="text-[11px] uppercase tracking-wider text-white/60">{{ $peranNama }}</span></div>
                 <a href="{{ route('akun.sandi') }}" class="ff-rail-tautan" title="Ganti kata sandi"><x-ikon nama="kunci" /><span class="lbl">Ganti kata sandi</span></a>
-                <form method="POST" action="{{ route('keluar') }}">@csrf<button type="submit" title="Keluar" aria-label="Keluar"><x-ikon nama="keluar" /><span class="lbl">Keluar</span></button></form>
+                <form method="POST" action="{{ route('keluar') }}" @if (session()->has(\App\Services\KunciHpService::SESI)) onsubmit="return confirm('Keluar dari HP ini? Kunci HP ikut dicabut, jadi untuk masuk lagi perlu tautan baru dari ketua atau email dan sandi.')" @endif>@csrf<button type="submit" title="Keluar" aria-label="Keluar"><x-ikon nama="keluar" /><span class="lbl">Keluar</span></button></form>
             </div>
         @endif
         <div class="ff-powered">

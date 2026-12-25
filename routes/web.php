@@ -61,6 +61,7 @@ Route::prefix('l/{tenant}')
         InitializeTenancyByPath::class,
         BagikanLembaga::class,
         IsolasiSesi::class,
+        \App\Http\Middleware\MasukKunciHp::class,
         \App\Http\Middleware\TolakPenggunaNonaktif::class,
     ])
     ->group(function () {
@@ -72,6 +73,13 @@ Route::prefix('l/{tenant}')
         Route::get('masuk', [MasukController::class, 'create'])->name('masuk');
         Route::post('masuk', [MasukController::class, 'store'])->name('masuk.simpan');
         Route::post('keluar', [MasukController::class, 'destroy'])->name('keluar');
+
+        // Kunci HP: tautan sekali pakai dari ketua. Dibuka (GET) hanya menampilkan konfirmasi, supaya
+        // pratinjau tautan di WhatsApp tidak memakai tautannya; dipasang lewat tombol (POST).
+        Route::middleware('throttle:20,1')->group(function () {
+            Route::get('kunci/{token}', [\App\Http\Controllers\KunciHpController::class, 'buka'])->name('kunci-hp.buka');
+            Route::post('kunci/{token}', [\App\Http\Controllers\KunciHpController::class, 'pasang'])->name('kunci-hp.pasang');
+        });
         Route::get('logo-lembaga', [LembagaController::class, 'logo'])->name('lembaga.logo');
 
         Route::middleware('auth')->group(function () {
@@ -88,6 +96,9 @@ Route::prefix('l/{tenant}')
                 Route::post('pengguna', [PenggunaController::class, 'simpan'])->name('pengguna.simpan');
                 Route::put('pengguna/{pengguna}', [PenggunaController::class, 'ubah'])->name('pengguna.ubah');
                 Route::delete('pengguna/{pengguna}', [PenggunaController::class, 'hapus'])->name('pengguna.hapus')->whereNumber('pengguna');
+                Route::post('pengguna/{pengguna}/kunci-hp/tautan', [\App\Http\Controllers\KunciHpController::class, 'buatTautan'])->name('kunci-hp.tautan')->whereNumber('pengguna');
+                Route::post('pengguna/{pengguna}/kunci-hp/otomatis', [\App\Http\Controllers\KunciHpController::class, 'otomatis'])->name('kunci-hp.otomatis')->whereNumber('pengguna');
+                Route::delete('kunci-hp/{kunci}', [\App\Http\Controllers\KunciHpController::class, 'cabut'])->name('kunci-hp.cabut')->whereNumber('kunci');
                 Route::get('lembaga/pengaturan', [LembagaController::class, 'pengaturan'])->name('lembaga.pengaturan');
                 Route::get('lembaga/ekspor', [LembagaController::class, 'ekspor'])->name('lembaga.ekspor');
                 Route::post('lembaga/warna', [LembagaController::class, 'simpanWarna'])->name('lembaga.warna.simpan');

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Models\KunciHp;
+use App\Services\KunciHpService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -44,12 +46,20 @@ class MasukController extends Controller
         return redirect()->intended(route('beranda'));
     }
 
-    public function destroy(Request $request): RedirectResponse
+    /** Keluar. Bila masuk lewat Kunci HP, kuncinya ikut dicabut: HP ini tidak masuk sendiri lagi. */
+    public function destroy(Request $request, KunciHpService $kunciHp): RedirectResponse
     {
+        $id = $request->session()->get(KunciHpService::SESI);
+        if ($id !== null && ($kunci = KunciHp::query()->find($id)) !== null) {
+            $kunciHp->cabut($kunci, 'keluar', $request->user()?->id);
+        }
+
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('masuk');
+        $respons = redirect()->route('masuk');
+
+        return $request->hasCookie(KunciHpService::COOKIE) ? $respons->withCookie($kunciHp->lupakanCookie()) : $respons;
     }
 }

@@ -13,7 +13,6 @@
 /.zed
 /auth.json
 /node_modules
-/public/build
 /public/hot
 /public/storage
 /storage/*.key
@@ -41,3 +40,6 @@ Thumbs.db
 
 # Bukti QA internal
 /docs/qa/screenshot
+
+# public/build sengaja ikut repo: server tidak punya Node, jadi hasil `npm run build` dari laptop
+# ikut tertarik saat `sudo kasummat-perbarui`. Jalankan `npm run build` sebelum commit bila CSS/JS berubah.
